@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>For You My Love</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', 'Georgia', serif;
+            background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+            padding: 30px 20px;
+        }
+
+        .page.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .page.visible {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        /* Page 1 */
+        .page1 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .flying-emoji {
+            position: absolute;
+            font-size: 2.5rem;
+            pointer-events: none;
+            animation: fly 8s linear infinite;
+            z-index: 10;
+        }
+
+        @keyframes fly {
+            0% {
+                transform: translateX(-100px) translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateX(100vw) translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 4px 4px 12px rgba(0,0,0,0.3);
+            text-align: center;
+            margin-bottom: 40px;
+            z-index: 20;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .click-btn {
+            background: white;
+            border: none;
+            padding: 18px 48px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+            z-index: 20;
+            color: #f5576c;
+        }
+
+        .click-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Page 2 */
+        .page2 {
+            background: linear-gradient(145deg, #fbc2eb 0%, #a6c1ee 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .button-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            max-width: 800px;
+            margin: 20px;
+        }
+
+        .menu-btn {
+            background: linear-gradient(145deg, #ffecd2, #fcb69f);
+            border: none;
+            padding: 20px 35px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 8px 8px 15px rgba(0,0,0,0.2), -3px -3px 8px rgba(255,255,255,0.5);
+            transition: transform 0.15s, box-shadow 0.15s;
+            color: #5a3e2b;
+            min-width: 180px;
+        }
+
+        .menu-btn:active {
+            transform: translateY(4px);
+            box-shadow: 4px 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Content pages */
+        .content-page {
+            background: rgba(255,250,240,0.96);
+            backdrop-filter: blur(5px);
+        }
+
+        .content-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 40px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .back-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #ff4757;
+        }
+
+        .final-page {
+            background: linear-gradient(145deg, #ff9a9e, #fad0c4);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .final-btn {
+            background: #ffd93d;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .final-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        h2 {
+            color: #ff6b6b;
+            margin-bottom: 20px;
+        }
+
+        .song-item {
+            margin: 15px 0;
+            padding: 10px;
+            border-left: 4px solid #ff9a9e;
+            background: #fffaf0;
+        }
+
+        @media (max-width: 600px) {
+            .main-title { font-size: 2.2rem; }
+            .menu-btn { padding: 15px 25px; font-size: 1rem; min-width: 140px; }
+            .content-container { padding: 25px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page page1 visible">
+    <div id="flyingEmojis"></div>
+    <div class="main-title">For you my love ❤️</div>
+    <button class="click-btn" id="startBtn">✨ CLICK ✨</button>
+</div>
+
+<!-- PAGE 2: Main menu -->
+<div id="page2" class="page page2 hidden">
+    <div class="button-grid">
+        <button class="menu-btn" data-section="message">💌 Message to you</button>
+        <button class="menu-btn" data-section="scenarios">🎭 Scenarios</button>
+        <button class="menu-btn" data-section="imagination">💭 My Imagination</button>
+        <button class="menu-btn" data-section="songs">🎵 Song Dedications</button>
+    </div>
+</div>
+
+<!-- Content Pages -->
+<div id="messagePage" class="page content-page hidden">
+    <div class="content-container">
+        <div class="letter-content">
+            Hello Meri Jaan/ Meri Khushi/ Mera Sub Kuch,<br><br>
+            So, I wanna start this with my point of view. The first time I talked to you. I felt something inside me because I was really depressed because I couldn't find anyone that I wanted to find. And then you showed up in my life and I was really happy. But I was scared too because every good person in my life disappeared always. Thats why I was so cautious of talking to you or texting you. That you might find out weird. The first day we talked we just talked about films and our love for cinema. Then second day rolled around. I was scared of you because you weren't talking to me and I thought maybe it was just her being nice and it was just hello hi friendship nothing deep. And I sat there for two hours looking at you while you were eating and working and I was like, "how the fuck do I talk to her?" And then you were sitting down facing your laptop and I came up to you and started talking and then sat with you and we wrote "Comfortably Numb" together. I still have everything you wrote in my notes. And then I went home wrote it in 2 hours talked to you but buhut thora. And then third day comes around and you and I go full out on traumas. Things I've never told anyone and you haven't too. Shared on our third day. And I felt safe with you. And then we went to the music venue thingy. You weren't letting me take you to your car. And when you were there listening to the music I looked at you 2-3 times and you looked hella fucking sad. And then when I went home I texted, "Hey. Can I ask you a question if you don't mind. I felt really melancholy. Did you feel the same way?" And you know what's crazy I felt melancholy for a reason I didn't know. I just got to find out what it was. It's such a long story. But I'll tell you someday. Then our friendship had highs and fuckin lows and I lost all faith not in you but in the thing we had and I felt really sad. Throughout all the months we talked for 6 hours a day everyday only on text on average. You didn't let your real self be shown to anyone and I begged you to show it to me and I'm glad I pushed you to show it to me because behind that avoidant persona there was an innocent, loving, and kind hearted girl who I fell in love with. I can't for sure say when I started having feelings but it was gradual, it was confusing, it was messy and I didn't know if you felt the same or not. And then filums comes along. You and I are in a confusing state where it felt like we weren't what we were and not in a good way. The way it ended. You tilting your head up so you don't cry. Me looking down so you don't feel embarrassed. Respecting your decision. Saying, "Na jao" in the rain, strong wind while you say, "Chor do Jamal. Bye". And everyone left their films to come check up on me if I was alright. I packed everything and left. I went to my home in Lahore. Was on call with Bushra the whole night. Alone in my room scrolling on Foodpanda while listening to music. And that was goodbye for us, a messy one but it was goodbye.<br><br>
+            Then you texted Bushra one day and she told me and I wasn't expecting you to even show up or anything. I didn't even expect us to be back. I just wanted one thing. To see you for the last time. Well it turned out to be more than that. When we met and did the tango that was one thing I always wanted. To do something like that before my teenage days were over. And it happened. To love someone so much that it drains you. To love someone you don't see pain as something that hurts you because when there's love nothing hurts you. I love you too much to even explain. I love you so much that if I tried to explain you would be overwhelmed. I love you so fucking much that if I tried to explain it to anyone they wouldn't believe it. I love you with all my might and I will till I die.<br><br>
+            Yours And Only Yours<br>
+            JB
+        </div>
+        <button class="back-btn" data-from="message">← Go back to main</button>
+    </div>
+</div>
+
+<div id="scenariosPage" class="page content-page hidden">
+    <div class="content-container">
+        <div class="letter-content">
+            You say you have delusional scenarios. Well buckle up because now I'm sharing mine.<br><br>
+            1. The song "Miss You" - The Rolling Stones. Whenever I listen to the song I think, "It's a weird emotion/feeling that I can't explain well. But even though I have never experienced it, this song would play on the night when my soulmate whether it be platonic or romantic and we were bar hopping and having the time of our lives. Just strolling doing nothing and just enjoying each other's company, in the snow, in New York. Yeah that's what I feel. The perfect life." I know this is not how you're supposed to feel by this song but I did and that's why it holds a special place in my heart. And you're the person I want this with. I cried so many fucking times when I heard this song because exams got leaked and that meant that night was more time from now because of exams.<br><br>
+            2. This is so embarrassing but I imagine you and me spending our whole life with each other in each other's arms.<br><br>
+            3. I can't explain full scenarios how can anyone. But romanticizing how I can spoil you and you being irritated or teased by it and wouldn't stop.<br><br>
+            4. You and me holding hands gripping so hard that it hurts. The whole time in the fucking cinema I was like, "Hmm wtf do I do. Should I or should I not. Is she even comfortable with that. What if she thinks it's weird. Is it too soon. Like we haven't even talked about feelings properly yet. Is it weird. Does she even feel the same way."<br><br>
+            5. Many more and many more coming. But yeah I'll keep you updated My Love.
+        </div>
+        <button class="back-btn" data-from="scenarios">← Go back to main</button>
+    </div>
+</div>
+
+<div id="imaginationPage" class="page content-page hidden">
+    <div class="content-container">
+        <div class="letter-content">
+            I imagine. Not imagine but just want. You and me to be with each other. You go to another country I wanna leave everything and come there. I wanna be there when you go anywhere, when you eat, when you sleep, when you smile, when you cry, when you wanna do crazy things, when you do unpredictable things. I wish I could be there. I wanna be there with you. People say, "Love is a strong word". I say the word love doesn't even fit what I feel for you. And even if I love you for every second of my life it still wouldn't be the full extent of it.
+        </div>
+        <button class="back-btn" data-from="imagination">← Go back to main</button>
+    </div>
+</div>
+
+<div id="songsPage" class="page content-page hidden">
+    <div class="content-container">
+        <div class="letter-content">
+            Ok so, there are some song lyrics I wanna dedicate to you:<br><br>
+            <div class="song-item">1. "Kheni thi jo tumse dil ki baat. Lo aaj me khata hon. I love you." - Kishore Kumar</div>
+            <div class="song-item">2. "Dil manga yahi dua hum kabhi hona juda. Yeh tera dil mera dil raha." - Asha Bhosle</div>
+            <div class="song-item">3. "Mere rang mein rangne wali. Bulo na koi chand-sitaare takte hain yoon mokhde ko tumhara." - S. P. Balasubrahmanyam</div>
+            <div class="song-item">4. "Saagar jaisi aankhon wali. Ye to bata tera naam hai kya. Chehra hai ya chaand khila hai. Zulf ghaneri shaam hai kya. Are tu kya jaane tere liye kitna betaab hai ye dil. Tu kya jaane dekh raha hai kaisa kaisa khwab ye dil." - Kishore Kumar</div>
+            <div class="song-item">5. "Pehla pehla pyaar hai. Pehle pehle baar hai. Jaanke bhi anjaana aisa mera yaar hai." - S. P. Balasubrahmanyam</div>
+            <div class="song-item">6. "Phoolmala 2 rupaiya. Teri zulf mein lagao phool 100 rupaiya. Jo mithai 1 rupaiya. Tumne munh laga ke di to 1 lakh rupaiya." - S. P. Balasubrahmanyam</div>
+            <div class="song-item">7. "Chura liya hai tumne jo dil ko. Nazar nahi churana sanam. Badal ke meri tum meri zindagi. Kahin badal na jaana sanam." - Asha Bhosle</div>
+            <div class="song-item">8. "Tu hai wahi dil na jisko apna kaha." - Asha Bhosle</div>
+            <div class="song-item">9. "Tu mere samne. Main teri samne. Tujhko dekho to pyaar karu. Ye kaisa ho gaya. Tu meri ho gayi." - Udit Narayan</div>
+            <div class="song-item">10. "Kaha do dilon ne ke, 'Milkar kabhi hum na hon juda'. Yeh raatein yeh mausam." - Asha Bhosle</div>
+            <div class="song-item">11. "Rhega saans jab tak yeh bandhan na toote." - Kishore Kumar</div>
+            <div class="song-item">12. "Dil ko tumse pyaar hua. Main bhi aashiq yaar hua." - Roop Kumar Rathod</div>
+            <div class="song-item">13. "Ye kaun hansaata hai phoolon mein chhup kar. Bahaar bechain hai kiski dhun par." - Mukesh</div>
+            <div class="song-item">14. "Badlon se kat kat ke... kagazon pe naam jodna... Ye mujhe kya? ho gaya..." - Bhupinder Singh</div>
+            <div class="song-item">15. "Ye saama, saama hai ye pyaar ka. Kisi ke intezaar ka. Dil na chura li kahin mera. Basne laga aankhon mein kuch aise sapne." - Lata Mangeshkar</div>
+        </div>
+        <button class="back-btn" data-from="songs">← Go back to main</button>
+    </div>
+</div>
+
+<!-- FINAL PAGE -->
+<div id="finalPage" class="page final-page hidden">
+    <div class="content-container" style="text-align: center;">
+        <h2>✨ You've made it to the end ✨</h2>
+        <p style="font-size: 1.2rem; margin: 20px 0;">One last thing Meri Jaan...</p>
+        <button id="finalRevealBtn" class="final-btn">💖 Click for the last message 💖</button>
+    </div>
+</div>
+
+<!-- LAST MESSAGE PAGE -->
+<div id="lastMessagePage" class="page content-page hidden">
+    <div class="content-container">
+        <div class="letter-content">
+            I love you more than anything. You are my destiny, you are my happiness and you are my dream come true. Not even heaven can take your love from me. Because I would be a fool to ever leave you dear. And a fool I'd never be. Some might ask, "Who makes your heart thunder? Who makes your temperature rise? Who makes me tremble with wonderful rapture with just one burning glance from her eyes?" And the answer was and will always be you.<br><br>
+            You're a creature too wild to tame. Then I suddenly saw you and I was caught like a moth in your flame. Your lips have made me your prisoner. You captivate and intoxicate me with just a touch of your hand. Oh you pretty thing! How I could never imagine I would call you mine.<br><br>
+            I love you my life.
+        </div>
+        <button class="back-btn-final" id="backFromLast">← Go back</button>
+    </div>
+</div>
+
+<script>
+    // Flying emojis
+    function createFlyingEmojis() {
+        const container = document.getElementById('flyingEmojis');
+        if (!container) return;
+        const emojis = ['🐱', '😺', '😸', '😻', '😽', '🍒', '✨', '💕', '🌸', '💖', '🦋', '⭐', '🌹', '💫'];
+        for (let i = 0; i < 40; i++) {
+            const emoji = document.createElement('div');
+            emoji.className = 'flying-emoji';
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + '%';
+            emoji.style.animationDuration = 5 + Math.random() * 7 + 's';
+            emoji.style.animationDelay = Math.random() * 5 + 's';
+            emoji.style.fontSize = 1.5 + Math.random() * 2 + 'rem';
+            container.appendChild(emoji);
+        }
+    }
+    createFlyingEmojis();
+
+    // Get all page elements
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const messagePage = document.getElementById('messagePage');
+    const scenariosPage = document.getElementById('scenariosPage');
+    const imaginationPage = document.getElementById('imaginationPage');
+    const songsPage = document.getElementById('songsPage');
+    const finalPage = document.getElementById('finalPage');
+    const lastMessagePage = document.getElementById('lastMessagePage');
+
+    // Track visited sections
+    let visitedMessage = false;
+    let visitedScenarios = false;
+    let visitedImagination = false;
+    let visitedSongs = false;
+
+    function hideAllPages() {
+        const allPages = [page1, page2, messagePage, scenariosPage, imaginationPage, songsPage, finalPage, lastMessagePage];
+        allPages.forEach(page => {
+            if (page) {
+                page.classList.remove('visible');
+                page.classList.add('hidden');
+            }
+        });
+    }
+
+    function showPage(page) {
+        hideAllPages();
+        if (page) {
+            page.classList.remove('hidden');
+            page.classList.add('visible');
+        }
+    }
+
+    // Check if all sections visited
+    function checkAndShowFinal() {
+        if (visitedMessage && visitedScenarios && visitedImagination && visitedSongs) {
+            showPage(finalPage);
+        }
+    }
+
+    // Start button
+    const startBtn = document.getElementById('startBtn');
+    if (startBtn) {
+        startBtn.addEventListener('click', functi
